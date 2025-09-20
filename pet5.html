@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Max - Dog Adoption</title>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+  <style>
+    .error-message {
+      color: red;
+      font-size: 0.9rem;
+      margin-top: 5px;
+      display: none;
+    }
+  </style>
+</head>
+<body class="sub_page">
+
+  <!-- Header -->
+  <header class="header_section py-3 bg-light shadow-sm">
+    <div class="container d-flex justify-content-between align-items-center">
+      <a class="navbar-brand" href="index.html">
+        <img src="images/logo.png" alt="Petlor Logo" height="40">
+        <span>Heart To Paws</span>
+      </a>
+      <nav>
+        <a href="index.html" class="mx-2">Home</a>
+        <a href="about.html" class="mx-2">About</a>
+        <a href="pets.html" class="mx-2">Pets</a>
+        <a href="contact.html" class="mx-2">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Dog Detail Section -->
+  <section class="py-5">
+    <div class="container">
+      <div class="row align-items-center">
+        <!-- Dog Image -->
+        <div class="col-md-6 mb-4">
+          <img src="img5.jpg" class="img-fluid rounded shadow" alt="Max">
+        </div>
+
+        <!-- Dog Info -->
+        <div class="col-md-6">
+          <h2>Max</h2>
+          <p><strong>Breed:</strong> Labrador Retriever</p>
+          <p><strong>Age:</strong> 2 Years</p>
+          <p><strong>Gender:</strong> Male</p>
+          <p><strong>Health Info:</strong> Vaccinated, Dewormed, Neutered, Healthy</p>
+          <p class="mt-3">Max is a playful and affectionate dog who loves kids and enjoys outdoor activities. He is looking for a family who can give him love and care forever. ❤️</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Adoption Form -->
+  <section class="py-5 bg-light">
+    <div class="container">
+      <h3 class="mb-4 text-center">Adopt Max</h3>
+      <form id="adoptionForm" action="https://formspree.io/f/xjkgnjew" method="POST" class="shadow p-4 rounded bg-white">
+        <div class="form-row">
+          <div class="form-group col-md-6">
+            <label>Your Name</label>
+            <input type="text" class="form-control" name="name" required>
+          </div>
+          <div class="form-group col-md-6">
+            <label>Your Age</label>
+            <input type="number" class="form-control" name="age" id="age" required>
+            <small id="ageError" class="error-message">You must be at least 18 years old.</small>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group col-md-6">
+            <label>Phone Number</label>
+            <input type="tel" class="form-control" name="phone" id="phone" maxlength="10" required>
+            <small id="phoneError" class="error-message">Phone must be 10 digits.</small>
+          </div>
+          <div class="form-group col-md-6">
+            <label>Email</label>
+            <input type="email" class="form-control" name="email" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Aadhaar ID</label>
+          <input type="text" class="form-control" name="aadhaar" id="aadhaar" maxlength="12" required>
+          <small id="aadhaarError" class="error-message">Aadhaar must be 12 digits.</small>
+        </div>
+        <div class="form-group">
+          <label>Description (Why do you want to adopt?)</label>
+          <textarea class="form-control" rows="4" name="description" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Submit Application</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-3 text-center bg-dark text-white">
+    <p class="mb-0">&copy; 2025 Petlor | Heart To Paws</p>
+  </footer>
+
+  <!-- JS Validation -->
+  <script>
+    const form = document.getElementById("adoptionForm");
+    const ageInput = document.getElementById("age");
+    const ageError = document.getElementById("ageError");
+    const phoneInput = document.getElementById("phone");
+    const phoneError = document.getElementById("phoneError");
+    const aadhaarInput = document.getElementById("aadhaar");
+    const aadhaarError = document.getElementById("aadhaarError");
+
+    // Input restrictions
+    phoneInput.addEventListener("input", () => {
+      phoneInput.value = phoneInput.value.replace(/[^0-9]/g, "");
+    });
+    aadhaarInput.addEventListener("input", () => {
+      aadhaarInput.value = aadhaarInput.value.replace(/[^0-9]/g, "");
+    });
+
+    form.addEventListener("submit", function(event) {
+      let isValid = true;
+
+      // Age validation
+      if (ageInput.value < 18) {
+        ageError.style.display = "block";
+        isValid = false;
+      } else {
+        ageError.style.display = "none";
+      }
+
+      // Phone validation (10 digits)
+      const phonePattern = /^[0-9]{10}$/;
+      if (!phonePattern.test(phoneInput.value)) {
+        phoneError.style.display = "block";
+        isValid = false;
+      } else {
+        phoneError.style.display = "none";
+      }
+
+      // Aadhaar validation (12 digits)
+      const aadhaarPattern = /^[0-9]{12}$/;
+      if (!aadhaarPattern.test(aadhaarInput.value)) {
+        aadhaarError.style.display = "block";
+        isValid = false;
+      } else {
+        aadhaarError.style.display = "none";
+      }
+
+      if (!isValid) {
+        event.preventDefault();
+      }
+    });
+  </script>
+
+</body>
+</html>
